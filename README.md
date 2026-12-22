@@ -11,7 +11,7 @@ F05 package (and the MO27Q2A F03 package for the donor tables) yourself; the too
 
 ## Measured HDR performance
 
-[Use the interactive HDR comparison](https://pykefeed.github.io/FO27Q3-HyperNits/).
+[Use the interactive HDR comparison](https://pykefeed.github.io/FO27Q3-HyperNits/)
 
 ![FO27Q3 EOTF and luminance for the F05 baseline and HyperNits Medium and High with a 25% window](docs/hdr-comparison.png)
 
