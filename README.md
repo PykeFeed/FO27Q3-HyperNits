@@ -8,6 +8,25 @@ firmware, to the AORUS FO27Q3, firmware **F05**.
 No firmware, updater or vendor DLL is included in this repository, and none must be added. You supply the official
 F05 package (and the MO27Q2A F03 package for the donor tables) yourself; the tools only apply a small byte patch.
 
+## Measured HDR performance
+
+[Download the interactive HDR comparison](https://github.com/PykeFeed/FO27Q3-HyperNits/raw/refs/heads/main/docs/index.html) and open it in a browser. It also works offline from [docs/index.html](docs/index.html) in a checkout.
+
+![FO27Q3 EOTF and luminance for the F05 baseline and HyperNits Medium and High with a 25% window](docs/hdr-comparison.png)
+
+On the tested FO27Q3, both HyperNits settings increased measured brightness. At a 200-nit input, High brought the 25% window closer to the target, but overshot it in the 2% window. The same setting can help in a bright scene and make small highlights brighter than intended.
+
+| Window area on black | Peak 1000 F05 | HyperNits Medium | HyperNits High |
+| --- | ---: | ---: | ---: |
+| 2% | 182.2 | 217.7 | 230.4 |
+| 10% | 183.5 | 217.4 | 229.6 |
+| 25% | 148.3 | 159.3 | 162.8 |
+| 50% | 93.2 | 100.2 | 104.2 |
+
+Values are measured nits at a requested 200 nits. These three runs used 10-bit PQ, an 800 ms settling time and the same meter correction. Window area describes the patch size. Average picture level varies with the signal.
+
+Choose a window size and check any modes to compare them. Select a point on either graph to inspect the measured output and error relative to the encoded signal. The viewer includes 3,532 unique readings across eight series, including separate HDR Game, TB400 and APL Fixer comparisons. The results describe one unit.
+
 ## Why MO27Q2A F03 is the donor
 - Its HyperNits **Off** tables are **byte-identical** to the FO27Q3 F05 stock Off tables (both panel variants, 197 bytes each; verified), so the donor's Medium/High tables share the FO27Q3 baseline scale. No rescaling needed.
 - The F03 feature only selects a table (setter checked: bits 5-6 of the HDR record byte, then the usual blank/reload/unblank refresh); no other register or state.
