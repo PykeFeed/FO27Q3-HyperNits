@@ -2,8 +2,9 @@
 
 **Use at your own risk.** Flashing modified firmware will, of course, void your monitor's warranty. I am not responsible for any damage to a monitor, including a bricked monitor, caused by this project or anything built from it. The risk must be evaluated by the user before flashing anything.
 
-Research project that ports the **HyperNits (Off / Medium / High)** HDR setting, found in the MO27Q2A F03
-firmware, to the AORUS FO27Q3, firmware **F05**.
+This project brings the **HyperNits (Off / Medium / High)** HDR setting from the MO27Q2A F03 firmware to the AORUS FO27Q3 running **F05**.
+
+**Hardware-tested on one FO27Q3.** All three settings worked on the tested monitor. See the [measured HDR performance](#measured-hdr-performance) for brightness comparisons across four window sizes.
 
 No firmware, updater or vendor DLL is included in this repository, and none must be added. You supply the official
 F05 package (and the MO27Q2A F03 package for the donor tables) yourself; the tools only apply a small byte patch.
@@ -41,8 +42,8 @@ Choose a window size and check any modes to compare them. Select a point on eith
 - A hook at the string lookup (`0x86020de8`) provides the Off/Medium/High value labels (string group 399).
 - Hooks live in unused flash at file offset `0x131000` and use absolute jumps with explicit nops, so they behave the same with or without MIPS delay slots.
 
-## Status / known gaps
-- Hardware testing so far: **one single unit** (my own FO27Q3). The current Off / Medium / High build is running on that unit with no issues observed so far; it has also passed the simulator (28,651 cases in each of 3 delay models).
+## Testing and known limitations
+- The build passed 28,651 simulator cases in each of three delay models. Hardware testing covers one monitor, with no issues observed on that unit so far.
 - Not independently verified: the value-string group, use of bit 6, execution from the extra flash area, boot-time integrity checks, whether the vendor updater accepts a modified same-version image on every unit.
 - No verified recovery route; dump and test-restore the SPI flash first.
 
@@ -66,7 +67,7 @@ The official packages are 7-Zip self-extracting archives, so they are not instal
 3. Verify it: run `tools/verify_hypernits.py` with `HOOK_DELAY=none`, `jump` and `jump+branch`; all three must pass.
 4. Regenerate the flasher data with `python tools/make_flasher_patch_header.py`, then run `make_flasher.bat` again.
 
-Folders: `patch/` hook source (`hypernits.S`), `tools/` build/verify/analysis scripts, `flasher/` launcher sources and patch data, `experimental/` build reports (images are not stored), `research/` small evidence files.
+Folders: `patch/` hook source (`hypernits.S`), `tools/` build/verify/analysis scripts, `flasher/` launcher sources and patch data, `research/` small evidence files.
 
 ## Build and verify (needs the official files)
 Local inputs, not in this repo: official FO27Q3 `F05.bin`, MO27Q2A `F03.bin`, and a mipsel binutils with MIPS16 support.
